@@ -1,0 +1,22 @@
+# Use official slim image
+FROM python:3.11-slim
+
+# set workdir
+WORKDIR /app
+
+# copy requirements and install
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# copy app
+COPY hindi_word_bot.py .
+
+# add a non-root user? (optional)
+RUN useradd --create-home appuser
+USER appuser
+
+ENV PYTHONUNBUFFERED=1
+ENV CREDENTIALS_FILE=/app/credentials.json
+
+# default command - run the scheduler (you can override with --once)
+CMD ["python", "hindi_word_bot.py"]

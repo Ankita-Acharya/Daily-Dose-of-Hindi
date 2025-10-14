@@ -1,0 +1,9 @@
+services:
+  hindi-bot:
+    image: hindi-word-bot:latest
+    build: .
+    container_name: hindi-bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - ./credentials.json:/app/credentials.json:ro
